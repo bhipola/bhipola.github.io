@@ -1,25 +1,123 @@
 ---
-about:
-  template: trestles
-  id: about-block
-  image: "img/Sfrw6tr9_400x400.jpg"
-  links:
-    - icon: twitter
-      text: Twitter
-      href: https://twitter.com/belendfn
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/belenhipola/
-    - icon: envelope
-      text: Email
-      href: "mailto:maria.hipola@phd.unibocconi.it"
+pagetitle: "Belén Hípola"
+page-layout: article
+toc: false
+title-block-style: none
 ---
-# About me
+
+::: {.hero}
+![](img/Sfrw6tr9_400x400.jpg){.hero-photo fig-alt="Belén Hípola"}
+
+::: {.hero-text}
+<div class="hero-name">Belén Hípola</div>
 
 ::: {.tagline}
 PhD Student in Economics, Bocconi University
 :::
 
-I am a third-year PhD student in Economics at Bocconi University. I am interested in applied microeconomics, particularly education and labor economics.
+I am a fourth-year PhD student in Economics at Bocconi University, where I conduct research focused on the economics of education and labor economics.
 
 Prior to joining Bocconi, I received an MA in Economics from Columbia University, a BA in Economics and a BSc in Mathematics and Statistics from Universidad Complutense de Madrid.
+
+::: {.hero-links}
+[<i class="bi bi-file-earmark-text"></i> CV](cv/cv.pdf)
+[<i class="bi bi-envelope"></i> Email](mailto:maria.hipola@phd.unibocconi.it)
+[<i class="bi bi-linkedin"></i> LinkedIn](https://www.linkedin.com/in/belenhipola/)
+[<i class="bi bi-twitter-x"></i> Twitter](https://twitter.com/belendfn)
+:::
+:::
+:::
+
+## Research {#research}
+
+### Work in Progress
+
+::: {.paper}
+#### Decoding Grades
+:::
+
+::: {.paper}
+#### Negotiating Informality: Bargaining Practices and Preferences of Domestic Workers
+
+::: {.meta}
+with Irene Solmone
+:::
+
+<!--
+To add an expandable abstract and link buttons to any paper, paste this inside its block:
+
+::: {.paper-links}
+[Draft](path/to/paper.pdf) [Slides](path/to/slides.pdf)
+:::
+
+<details>
+<summary>Abstract</summary>
+Abstract text here.
+</details>
+-->
+:::
+
+<details class="section-toggle">
+<summary>Past Projects</summary>
+
+::: {.paper}
+#### Holding Back Retention: The Effect of Learning Cycles on Enrollment and Student Achievement in Brazil
+
+::: {.paper-links}
+[Three Minute Presentation](https://www.youtube.com/watch?v=YCkabsRkzeA&list=PLkULRX51Q4q_9ZphSM5Jo560Vj0VQKAv5&index=1&pp=iAQB)
+:::
+
+::: {.meta}
+Master SynThesis Competition Winner, Columbia University
+:::
+:::
+
+</details>
+
+<details class="section-toggle">
+<summary>Dissemination</summary>
+
+::: {.paper}
+#### ¿Es la repetición de curso efectiva y equitativa en España?
+
+::: {.meta}
+with Eva Flavia Martínez Orbegozo. Book chapter for *La desigualdad en España*, Lengua de Trapo (2024)
+:::
+:::
+
+</details>
+
+## Teaching {#teaching}
+
+### Teaching Assistant
+
+::: {.paper}
+#### Microeconomics I (General Equilibrium), Bocconi University
+
+::: {.meta}
+PhD course · Fall 2024, 2025 · taught by [Alfredo di Tillio](https://faculty.unibocconi.eu/alfredoditillio/)
+:::
+:::
+
+::: {.paper}
+#### Social and Economic Networks, Bocconi University
+
+::: {.meta}
+Master course · Spring 2025 · taught by [Fernando Vega-Redondo](https://faculty.unibocconi.it/fernandovega-redondo/)
+:::
+:::
+
+::: {.paper}
+#### Introduction to Economic Reasoning, Barnard College
+
+::: {.meta}
+Undergraduate course · Fall 2022, Spring 2023 · taught by [Rajiv Sethi](http://www.columbia.edu/~rs328/), following [CORE](https://www.core-econ.org/the-economy/book/text/0-3-contents.html)
+:::
+
+<details>
+<summary>Teaching evaluations</summary>
+
+[Fall 2022](Teaching/ECONBC1003-001-2022-3-INTROTOECONOMICREASONING-MariaBelenHipola.pdf) · [Spring 2023](Teaching/ECONBC1003-002-2023-1-INTROTOECONOMICREASONING-MariaBelenHipola.pdf)
+
+</details>
+:::

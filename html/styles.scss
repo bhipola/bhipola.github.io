@@ -1,86 +1,57 @@
 /*-- scss:defaults --*/
 
-/* Warm, minimal academic theme
-   Palette: cream background, terracotta accent, warm charcoal text */
+/* Single-page academic theme.
+   Palette: RColorBrewer Set3 pastels for fills/accents,
+   Accent's blue (#386CB0) for link text so links stay readable. */
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;700&display=swap');
 
+// --- RColorBrewer Set3 ---
+$set3-teal:    #8DD3C7;
+$set3-yellow:  #FFFFB3;
+$set3-lilac:   #BEBADA;
+$set3-salmon:  #FB8072;
+$set3-blue:    #80B1D3;
+$set3-orange:  #FDB462;
+$set3-green:   #B3DE69;
+$set3-pink:    #FCCDE5;
+$set3-grey:    #D9D9D9;
+$set3-purple:  #BC80BD;
+$set3-mint:    #CCEBC5;
+$set3-gold:    #FFED6F;
+
+// --- RColorBrewer Accent (darker members, used for text) ---
+$accent-blue:   #386CB0;
+$accent-brown:  #BF5B17;
+
+// Neutrals
 $white:    #ffffff !default;
-$gray-100: #FBF8F4 !default;   // page background (warm cream)
-$gray-200: #F2ECE3 !default;   // subtle panel bg
-$gray-300: #E6DDCF !default;   // borders
-$gray-400: #D8CBB8 !default;
-$gray-500: #B9A88F !default;
-$gray-600: #8C7B68 !default;   // muted secondary text
-$gray-700: #6B5C4C !default;
-$gray-800: #4A3F35 !default;
-$gray-900: #362D25 !default;   // near-black warm text
-$black:    #241E18 !default;
+$gray-100: #FCFCFA !default;   // page background
+$gray-200: #F4F4F0 !default;
+$gray-300: #E4E4DE !default;   // borders
+$gray-600: #6E6E6E !default;   // muted text
+$gray-700: #555555 !default;
+$gray-800: #3A3A3A !default;
+$gray-900: #222222 !default;
 
-// Core accent: terracotta
-$terracotta:      #C1652F !default;
-$terracotta-dark: #A4501F !default;
-$terracotta-light:#E8A672 !default;
-$sage:            #7C8B6F !default;   // quiet complementary green
-$rust:            #9C4A32 !default;
-
-$blue:    $terracotta !default;
-$indigo:  $terracotta-dark !default;
-$purple:  $rust !default;
-$pink:    $terracotta-light !default;
-$red:     #B23B2E !default;
-$orange:  $terracotta !default;
-$light-orange: $terracotta-light !default;
-$yellow:  #D9A441 !default;
-$green:   $sage !default;
-$teal:    #6E9083 !default;
-$cyan:    #7C9A9C !default;
-
-$primary:   $terracotta !default;
+$primary:   $accent-blue !default;
 $secondary: $gray-600 !default;
-$success:   $sage !default;
-$info:      $teal !default;
-$warning:   $yellow !default;
-$danger:    $red !default;
-$light:     $gray-200 !default;
-$dark:      $gray-900 !default;
 
 $body-bg:    $gray-100 !default;
 $body-color: $gray-900 !default;
 
-// Fonts
-$font-family-serif:  "Fraunces", Georgia, serif !default;
-$font-family-sans:   "Karla", -apple-system, "Segoe UI", sans-serif !default;
-$font-family-base:   $font-family-sans !default;
+$font-family-serif: "Fraunces", Georgia, serif !default;
+$font-family-sans:  "Karla", -apple-system, "Segoe UI", sans-serif !default;
+$font-family-sans-serif: $font-family-sans !default;
 $headings-font-family: $font-family-serif !default;
-$headings-font-weight: 600 !default;
-$headings-color: $gray-900 !default;
 
-// Links
-$link-color: $terracotta !default;
+$link-color: $accent-blue !default;
 $link-decoration: none !default;
-$link-hover-color: $terracotta-dark !default;
+$link-hover-color: darken($accent-blue, 12%) !default;
 $link-hover-decoration: underline !default;
 
-// Navbar
-$navbar-bg: $gray-100 !default;
-$navbar-fg: $gray-900 !default;
-$navbar-hl: $terracotta !default;
-
-// Footer
-$footer-bg: $gray-200 !default;
-$footer-fg: $gray-700 !default;
-
-// Inline code
-$code-bg: $gray-200 !default;
-$code-color: $rust !default;
-
-// TOC
-$toc-color: $terracotta;
-$toc-font-size: 0.9em;
-
-// Code copy
-$btn-code-copy-color-active: $terracotta !default;
+$footer-bg: $gray-100 !default;
+$footer-fg: $gray-600 !default;
 
 
 /*-- scss:rules --*/
@@ -98,281 +69,192 @@ h1, h2, h3, h4 {
   color: $gray-900;
 }
 
-h1.title {
-  font-weight: 500;
-  font-size: 2.6em;
-  margin-bottom: 0.2em;
-}
+p { color: $gray-800; }
 
-h3 {
-  border-bottom: 1px solid $gray-300;
-  padding-bottom: 0.35em;
-  margin-top: 1.6em;
-}
+// ---------- Hero (photo + intro + links) ----------
+.hero {
+  display: flex;
+  gap: 2.2em;
+  align-items: flex-start;
+  margin: 1.5em 0 2.5em;
 
-a {
-  transition: color 0.15s ease;
-}
-
-// Navbar — quiet, generous letter-spacing, subtle bottom rule instead of a bar
-.navbar {
-  background-color: $gray-100 !important;
-  border-bottom: 1px solid $gray-300;
-  box-shadow: none !important;
-}
-
-.navbar-title {
-  font-family: $font-family-serif;
-  font-weight: 600;
-  font-size: 1.35em;
-  color: $gray-900 !important;
-}
-
-.navbar .nav-link,
-nav ul li a {
-  font-family: $font-family-sans;
-  font-size: 0.95em;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: $gray-700 !important;
-  padding: 0.4em 0.9em !important;
-}
-
-.navbar .nav-link:hover,
-.navbar .nav-link.active {
-  color: $terracotta !important;
-}
-
-.navbar .bi {
-  color: $gray-700;
-}
-.navbar .bi:hover {
-  color: $terracotta;
-}
-
-// About / trestles block
-.about-entity {
-  img {
+  .hero-photo, img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
     border-radius: 50%;
-    box-shadow: 0 8px 24px rgba(74, 63, 53, 0.18);
-    border: 4px solid $white;
-  }
-}
-
-// Widen the about page: Quarto's default article width (~850px) and the
-// 42%-wide photo column both squeeze the paragraph text, so loosen both.
-@media (min-width: 992px) {
-  .page-columns {
-    grid-template-columns: [screen-start] 1.5em [screen-start-inset] 5fr [page-start page-start-inset] 35px [body-start-outset] 35px [body-start] 1.5em [body-content-start] minmax(500px, calc(1100px - 3em)) [body-content-end] 1.5em [body-end] 35px [body-end-outset] minmax(75px, 145px) [page-end-inset] 35px [page-end] 5fr [screen-end-inset] 1.5em [screen-end];
+    border: 6px solid lighten($set3-blue, 15%);
+    flex-shrink: 0;
   }
 
-  div.quarto-about-trestles .about-entity {
-    flex: 0 0 30%;
+  .hero-text { flex: 1; font-size: 1rem; }
+  > p { margin: 0; flex-shrink: 0; }
+
+  .hero-name {
+    font-family: $font-family-serif;
+    font-size: 2.4em;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 0.1em;
+    border: none;
+  }
+
+  @media (max-width: 700px) {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
   }
 }
-
-.about-block,
-.about-links {
-  font-family: $font-family-sans;
-}
-
-.about-links .about-link {
-  border: 1px solid $gray-300;
-  color: $gray-700;
-  border-radius: 999px;
-  transition: all 0.15s ease;
-}
-
-.about-links .about-link:hover {
-  background-color: $terracotta;
-  border-color: $terracotta;
-  color: $white !important;
-}
-
-// Generic content width / breathing room
-.content {
-  padding-top: 0.5em;
-}
-
-p {
-  color: $gray-800;
-}
-
-// ---- Custom components used on Research / Teaching / CV pages ----
 
 .tagline {
   font-family: $font-family-serif;
   font-style: italic;
   color: $gray-600;
   font-size: 1.15em;
-  margin-top: -0.3em;
-  margin-bottom: 1.4em;
-}
-
-.research-card {
-  background-color: $white;
-  border: 1px solid $gray-300;
-  border-left: 4px solid $terracotta;
-  border-radius: 6px;
-  padding: 1.4em 1.6em;
-  margin-bottom: 1.6em;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.research-card:hover {
-  box-shadow: 0 6px 20px rgba(74, 63, 53, 0.12);
-  transform: translateY(-2px);
-}
-
-.research-card .status-tag {
-  display: inline-block;
-  font-family: $font-family-sans;
-  font-size: 0.72em;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $terracotta-dark;
-  background-color: rgba($terracotta, 0.12);
-  border-radius: 999px;
-  padding: 0.25em 0.8em;
-  margin-bottom: 0.7em;
-}
-
-.research-card h4 {
-  margin-top: 0;
-  margin-bottom: 0.5em;
-  font-size: 1.15em;
-}
-
-.research-card p {
-  color: $gray-700;
-  margin-bottom: 0.6em;
-}
-
-.research-card .paper-links a {
-  font-family: $font-family-sans;
-  font-size: 0.9em;
-  font-weight: 600;
-  margin-right: 1.2em;
-}
-
-.teaching-block {
-  background-color: $white;
-  border: 1px solid $gray-300;
-  border-radius: 6px;
-  padding: 1.4em 1.6em;
-  margin-bottom: 1.4em;
-}
-
-.teaching-block h4 {
-  margin-top: 0;
-  margin-bottom: 0.2em;
-}
-
-.teaching-block .meta {
-  color: $gray-600;
-  font-size: 0.92em;
-  margin-bottom: 0.8em;
-}
-
-.teaching-block .evals a {
-  font-weight: 600;
-}
-
-.teaching-block blockquote {
-  border-left: 3px solid $terracotta-light;
-  margin: 1em 0;
-  padding: 0.3em 0 0.3em 1.2em;
-  font-style: italic;
-  color: $gray-700;
-}
-
-.cv-frame {
-  border: 1px solid $gray-300;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(74, 63, 53, 0.10);
-  margin-top: 1em;
-}
-
-.cv-frame iframe {
-  display: block;
-  border: none;
-}
-
-.btn-download {
-  display: inline-block;
-  background-color: $terracotta;
-  color: $white !important;
-  font-weight: 600;
-  padding: 0.5em 1.2em;
-  border-radius: 999px;
   margin-bottom: 1em;
-  transition: background-color 0.15s ease;
 }
 
-.btn-download:hover {
-  background-color: $terracotta-dark;
-  text-decoration: none !important;
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 1.2em;
+
+  p { display: contents; }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3em 1em;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92em;
+    color: $gray-900 !important;
+    text-decoration: none !important;
+    transition: filter 0.15s ease, transform 0.15s ease;
+
+    &:hover { filter: brightness(0.93); transform: translateY(-1px); }
+  }
+  a { background: lighten($set3-blue, 15%); }
 }
 
-// Footer
-.nav-footer {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    border: 0 !important;
-    border-top: 1px solid $gray-300 !important;
-    min-height: 3em;
-    font-family: $font-family-sans;
-    font-size: 0.85em;
+// ---------- Section headings ----------
+h2 {
+  font-size: 1.7em;
+  margin-top: 2.2em;
+  padding-bottom: 0.25em;
+  border-bottom: none;
+  position: relative;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 3.2em;
+    height: 5px;
+    border-radius: 3px;
+    margin-top: 0.3em;
+    background: $set3-lilac;
+  }
+}
+section#teaching > h2::after { background: $set3-green; }
+
+h3 {
+  font-size: 1.15em;
+  font-family: $font-family-sans;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $gray-600;
+  border: none;
+  margin-top: 1.6em;
+}
+
+// ---------- Paper / course entries ----------
+.paper {
+  border-left: 5px solid $set3-teal;
+  background: $white;
+  border-radius: 4px;
+  padding: 0.9em 1.3em;
+  margin-bottom: 1em;
+
+  h4 {
+    font-size: 1.15em;
+    margin: 0 0 0.25em;
+  }
+
+  .meta, .meta p {
     color: $gray-600;
+    font-size: 0.93em;
+    margin-bottom: 0.3em;
+  }
+}
+// one colour per section
+section#research .paper { border-left-color: $set3-lilac; }
+section#teaching .paper { border-left-color: $set3-green; }
 
-    a {
-        color: $gray-700;
+.paper-links {
+  margin: 0.35em 0;
+  p { margin: 0; }
+  a {
+    display: inline-block;
+    font-size: 0.85em;
+    font-weight: 700;
+    padding: 0.1em 0.75em;
+    margin-right: 0.4em;
+    border-radius: 4px;
+    background: $set3-yellow;
+    color: $gray-900 !important;
+    text-decoration: none !important;
+    &:hover { background: $set3-gold; }
+  }
+}
+
+// ---------- Expandable parts (<details>) ----------
+details {
+  margin-top: 0.4em;
+
+  summary {
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: $accent-blue;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::before {
+      content: "▸";
+      display: inline-block;
+      margin-right: 0.4em;
+      transition: transform 0.15s ease;
     }
+  }
+  &[open] > summary::before { transform: rotate(90deg); }
+  &[open] > summary { margin-bottom: 0.5em; }
 
-    a:hover {
-        color: $terracotta;
-    }
+  p { font-size: 0.95em; }
+}
 
-    .faux-block {
-        display: block;
-        padding-bottom: 0.4em;
-    }
+// Collapsible sub-sections (Past Projects, Dissemination)
+details.section-toggle {
+  margin-top: 1.4em;
 
-    .nav-footer-center {
-        text-align: center;
-        position: inherit;
-        margin-top: 0;
+  > summary {
+    font-family: $font-family-sans;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $gray-600;
+    padding: 0.35em 0.9em;
+    border-radius: 6px;
+    background: lighten($set3-lilac, 10%);
+    display: inline-block;
+    &:hover { background: $set3-lilac; }
+  }
+}
 
-        @media (max-width: map-get($grid-breakpoints, md)) {
-            margin-top: 0.5em;
-            margin-bottom: 1.5em;
-        }
-    }
-
-    .nav-footer-left,
-    .nav-footer-right,
-    .nav-footer-center {
-        text-align: center;
-        width: 100%;
-        min-height: 2em;
-    }
-
-    @media (min-width: map-get($grid-breakpoints, md)) {
-        .nav-footer-left {
-            text-align: left;
-        }
-
-        .nav-footer-right {
-            text-align: right;
-        }
-
-        .nav-footer-left,
-        .nav-footer-right,
-        .nav-footer-center {
-            flex: 1 1 33%;
-        }
-    }
+// ---------- Footer ----------
+.nav-footer {
+  border-top: 1px solid $gray-300 !important;
+  font-size: 0.85em;
+  color: $gray-600;
 }
